@@ -1,0 +1,401 @@
+/* دوکانم — شێوازی گشتی ئەپەکە (CSS) */
+/* ڕەنگەکان: سەوزی قووڵ + زەردی کەهرەبا */
+
+:root {
+  --teal: #0b5563;
+  --teal-dark: #083f49;
+  --teal-soft: #e3f0f2;
+  --amber: #f2a81d;
+  --amber-soft: #fdf0d7;
+  --bg: #f6f4ef;
+  --card: #ffffff;
+  --text: #1d2a2e;
+  --muted: #6b7a7e;
+  --border: #e2ded2;
+  --danger: #c0392b;
+  --danger-soft: #fbe9e7;
+  --success: #1e7d4f;
+  --success-soft: #e4f3ea;
+  --radius: 14px;
+  --shadow: 0 2px 10px rgba(11, 85, 99, 0.10);
+}
+
+/* دۆخی تاریک */
+body.dark {
+  --bg: #10191c;
+  --card: #1a262a;
+  --text: #eef4f5;
+  --muted: #9db2b8;
+  --border: #2b3b40;
+  --teal-soft: #17363d;
+  --amber-soft: #3a2d10;
+  --danger-soft: #3d1d19;
+  --success-soft: #14301f;
+  --shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", Tahoma, "Noto Kufi Arabic", "Noto Naskh Arabic", Arial, sans-serif;
+  font-size: 16px;
+  overscroll-behavior-y: none;
+}
+
+body { min-height: 100dvh; }
+
+/* ---------- سەرپەڕە ---------- */
+#appHeader {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: linear-gradient(135deg, var(--teal), var(--teal-dark));
+  color: #fff;
+  padding-top: env(safe-area-inset-top);
+  box-shadow: var(--shadow);
+}
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 12px 16px;
+}
+.brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.brand-mark { font-size: 30px; line-height: 1; }
+.shop-name { font-size: 20px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.header-date { font-size: 12.5px; opacity: 0.85; }
+.icon-btn {
+  background: rgba(255, 255, 255, 0.16);
+  border: none;
+  color: #fff;
+  width: 44px; height: 44px;
+  border-radius: 12px;
+  font-size: 20px;
+  cursor: pointer;
+  flex: none;
+}
+
+/* ---------- ناوەڕۆک ---------- */
+.view {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 16px 14px calc(96px + env(safe-area-inset-bottom));
+}
+h1.page-title { font-size: 22px; margin: 2px 0 14px; }
+h2.section-title { font-size: 17px; margin: 22px 0 10px; }
+.muted { color: var(--muted); font-size: 14px; }
+.small { font-size: 13px; }
+.center { text-align: center; }
+.mt { margin-top: 14px; }
+.row { display: flex; align-items: center; gap: 10px; }
+.row-between { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.grow { flex: 1; min-width: 0; }
+.num { font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: embed; }
+.positive { color: var(--success); font-weight: 700; }
+.negative { color: var(--danger); font-weight: 700; }
+
+/* کارتەکان */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow);
+}
+.stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.stat-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px;
+  box-shadow: var(--shadow);
+}
+.stat-label { color: var(--muted); font-size: 13.5px; margin-bottom: 6px; }
+.stat-value { font-size: 21px; font-weight: 800; }
+.stat-sub { color: var(--muted); font-size: 12.5px; margin-top: 4px; }
+.alert-card { border-color: var(--amber); background: var(--amber-soft); }
+.danger-card { border-color: var(--danger); background: var(--danger-soft); }
+
+/* ---------- دوگمەکان ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 48px;
+  padding: 10px 18px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  color: var(--text);
+  background: var(--teal-soft);
+}
+.btn:active { transform: scale(0.98); }
+.btn-primary { background: var(--teal); color: #fff; }
+.btn-amber { background: var(--amber); color: #3a2703; }
+.btn-danger { background: var(--danger); color: #fff; }
+.btn-ghost { background: transparent; border-color: var(--border); }
+.btn-block { width: 100%; }
+.btn-sm { min-height: 40px; padding: 6px 12px; font-size: 14.5px; border-radius: 10px; }
+.btn[disabled] { opacity: 0.5; pointer-events: none; }
+.chip-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+.chip {
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 9px 16px;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  min-height: 42px;
+}
+.chip.active { background: var(--teal); color: #fff; border-color: var(--teal); }
+.badge {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  background: var(--amber-soft);
+  color: #8a5a05;
+}
+body.dark .badge { color: var(--amber); }
+.badge-danger { background: var(--danger-soft); color: var(--danger); }
+.badge-ok { background: var(--success-soft); color: var(--success); }
+
+/* ---------- فۆرمەکان ---------- */
+/* قەبارەی فۆنتی خانەکان 16px یان زیاترە تا iPhone زووم نەکات */
+.field { margin-bottom: 13px; }
+.field label { display: block; font-size: 14px; font-weight: 700; margin-bottom: 6px; color: var(--muted); }
+.input, select.input, textarea.input {
+  width: 100%;
+  min-height: 50px;
+  padding: 11px 13px;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--text);
+  font: inherit;
+  font-size: 16px;
+  outline: none;
+}
+.input:focus { border-color: var(--teal); }
+textarea.input { min-height: 76px; resize: vertical; }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.switch-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 13px 0; border-bottom: 1px solid var(--border);
+}
+.switch-row:last-child { border-bottom: none; }
+.switch { position: relative; width: 54px; height: 32px; flex: none; }
+.switch input { opacity: 0; width: 100%; height: 100%; position: absolute; margin: 0; cursor: pointer; z-index: 2; }
+.switch .track {
+  position: absolute; inset: 0; border-radius: 999px; background: var(--border);
+  transition: background 0.2s;
+}
+.switch .track::after {
+  content: ""; position: absolute; top: 3px; inset-inline-start: 3px;
+  width: 26px; height: 26px; border-radius: 50%; background: #fff;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.3); transition: transform 0.2s;
+}
+.switch input:checked + .track { background: var(--teal); }
+.switch input:checked + .track::after { transform: translateX(-22px); }
+[dir="ltr"] .switch input:checked + .track::after { transform: translateX(22px); }
+
+/* ---------- شاشەی فرۆشتن ---------- */
+.brain-box {
+  background: linear-gradient(135deg, var(--teal), var(--teal-dark));
+  border-radius: var(--radius);
+  padding: 14px;
+  margin-bottom: 14px;
+  color: #fff;
+}
+.brain-box .brain-title { font-weight: 800; margin-bottom: 8px; }
+.brain-box .input { border: none; }
+.brain-examples { font-size: 13px; opacity: 0.9; margin-top: 8px; line-height: 1.7; }
+.brain-result {
+  background: rgba(255,255,255,0.14);
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-top: 10px;
+  font-size: 15px;
+  line-height: 1.8;
+}
+.product-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+@media (max-width: 380px) { .product-grid { grid-template-columns: repeat(2, 1fr); } }
+.product-tile {
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 8px;
+  text-align: center;
+  cursor: pointer;
+  font: inherit;
+  color: var(--text);
+  min-height: 104px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+}
+.product-tile:active { border-color: var(--amber); background: var(--amber-soft); }
+.product-tile .p-name { font-weight: 800; font-size: 16px; }
+.product-tile .p-price { color: var(--teal); font-weight: 800; }
+body.dark .product-tile .p-price { color: var(--amber); }
+.product-tile .p-stock { color: var(--muted); font-size: 12.5px; }
+.product-tile.out { opacity: 0.45; }
+.fav-star { color: var(--amber); }
+
+.cart-bar {
+  position: sticky;
+  bottom: calc(84px + env(safe-area-inset-bottom));
+  z-index: 30;
+  margin-top: 16px;
+}
+.cart-card { border: 2px solid var(--teal); }
+.cart-line {
+  display: flex; align-items: center; gap: 8px;
+  padding: 9px 0; border-bottom: 1px dashed var(--border);
+}
+.cart-line:last-child { border-bottom: none; }
+.qty-controls { display: flex; align-items: center; gap: 6px; flex: none; }
+.qty-btn {
+  width: 38px; height: 38px; border-radius: 10px;
+  border: 1px solid var(--border); background: var(--teal-soft);
+  color: var(--text); font-size: 19px; font-weight: 800; cursor: pointer;
+}
+.qty-input { width: 62px; min-height: 40px; text-align: center; padding: 6px 4px; }
+.total-line { display: flex; justify-content: space-between; padding: 5px 0; font-size: 15.5px; }
+.total-line.grand { font-size: 19px; font-weight: 800; border-top: 2px solid var(--border); margin-top: 6px; padding-top: 10px; }
+
+/* ---------- لیستەکان ---------- */
+.list-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 0; border-bottom: 1px solid var(--border);
+}
+.list-item:last-child { border-bottom: none; }
+.list-item .title { font-weight: 700; }
+.avatar {
+  width: 46px; height: 46px; border-radius: 50%; flex: none;
+  background: var(--teal-soft); color: var(--teal);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 800; font-size: 19px;
+}
+body.dark .avatar { color: var(--amber); }
+.empty-state { text-align: center; padding: 34px 16px; color: var(--muted); }
+.empty-state .big { font-size: 44px; margin-bottom: 8px; }
+
+/* ---------- چارت (بە CSS ی سادە) ---------- */
+.chart { display: flex; align-items: flex-end; gap: 8px; height: 130px; padding-top: 10px; }
+.chart-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; height: 100%; justify-content: flex-end; }
+.chart-bar {
+  width: 100%; max-width: 38px; border-radius: 7px 7px 0 0;
+  background: linear-gradient(180deg, var(--amber), #d98e0a);
+  min-height: 3px;
+}
+.chart-label { font-size: 11.5px; color: var(--muted); }
+.chart-value { font-size: 11px; color: var(--muted); }
+
+/* ---------- ناڤیگەیشنی خوارەوە ---------- */
+.bottom-nav {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  z-index: 40;
+  background: var(--card);
+  border-top: 1px solid var(--border);
+  padding-bottom: env(safe-area-inset-bottom);
+  display: flex;
+}
+.bottom-nav button {
+  flex: 1;
+  background: none; border: none;
+  font: inherit;
+  color: var(--muted);
+  padding: 8px 2px 7px;
+  cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  font-size: 12px; font-weight: 700;
+  min-height: 62px;
+}
+.bottom-nav button .nav-icon { font-size: 22px; line-height: 1.1; }
+.bottom-nav button.active { color: var(--teal); }
+body.dark .bottom-nav button.active { color: var(--amber); }
+
+/* ---------- مۆداڵ ---------- */
+.modal-backdrop {
+  position: fixed; inset: 0; z-index: 60;
+  background: rgba(6, 30, 36, 0.55);
+  display: flex; align-items: flex-end; justify-content: center;
+}
+.modal-sheet {
+  background: var(--bg);
+  width: 100%; max-width: 640px;
+  max-height: 92dvh; overflow-y: auto;
+  border-radius: 20px 20px 0 0;
+  padding: 18px 16px calc(20px + env(safe-area-inset-bottom));
+  animation: sheet-up 0.22s ease;
+}
+@keyframes sheet-up { from { transform: translateY(40px); opacity: 0.6; } to { transform: none; opacity: 1; } }
+.modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.modal-title { font-size: 19px; font-weight: 800; }
+.modal-close {
+  width: 40px; height: 40px; border-radius: 50%;
+  border: 1px solid var(--border); background: var(--card);
+  color: var(--text); font-size: 17px; cursor: pointer; flex: none;
+}
+
+/* پسوولە */
+.receipt {
+  background: #fff; color: #222;
+  border-radius: 12px; padding: 18px;
+  font-size: 15px; line-height: 1.9;
+  border: 1px dashed #bbb;
+}
+.receipt .r-shop { text-align: center; font-size: 20px; font-weight: 800; }
+.receipt .r-line { display: flex; justify-content: space-between; gap: 10px; }
+.receipt hr { border: none; border-top: 1px dashed #bbb; margin: 10px 0; }
+
+/* پەیامی ئاگادارکردنەوە */
+.toast {
+  position: fixed; z-index: 80;
+  bottom: calc(92px + env(safe-area-inset-bottom));
+  left: 50%; transform: translateX(-50%);
+  background: var(--teal-dark); color: #fff;
+  padding: 12px 20px; border-radius: 999px;
+  font-weight: 700; font-size: 15px;
+  box-shadow: var(--shadow);
+  max-width: 92vw; text-align: center;
+}
+
+/* شاشەی بەخێرهاتن و قوفڵ */
+.welcome { text-align: center; padding-top: 26px; }
+.welcome .big-icon { font-size: 72px; }
+.welcome h1 { font-size: 30px; margin: 8px 0 4px; }
+.pin-dots { display: flex; gap: 12px; justify-content: center; margin: 20px 0; }
+.pin-dot { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--teal); }
+.pin-dot.filled { background: var(--teal); }
+.pin-pad { display: grid; grid-template-columns: repeat(3, 76px); gap: 14px; justify-content: center; }
+.pin-key {
+  height: 68px; border-radius: 50%;
+  border: 1px solid var(--border); background: var(--card);
+  color: var(--text); font: inherit; font-size: 25px; font-weight: 800; cursor: pointer;
+}
+.pin-key:active { background: var(--teal-soft); }
+
+/* چاپکردنی پسوولە */
+@media print {
+  body * { visibility: hidden; }
+  .receipt, .receipt * { visibility: visible; }
+  .receipt { position: absolute; top: 0; left: 0; right: 0; border: none; }
+}
